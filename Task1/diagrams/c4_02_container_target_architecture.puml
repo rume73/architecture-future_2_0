@@ -1,0 +1,78 @@
+@startuml
+title "Будущее 2.0" - Container Diagram (C4 Level 2) - Целевая архитектура через год
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Container.puml
+
+Person(businessUser, "Бизнес-пользователь", "Аналитик, оператор, финансовый специалист")
+Person(admin, "Администратор", "Управляет доступом и инфраструктурой")
+
+System_Boundary(portal, "Портал самообслуживания") {
+  Container(webUI, "Веб-интерфейс портала", "React / Power BI Embedded", "Поиск данных, конструктор отчётов, дашборды")
+  Container(apiGateway, "API Gateway", "Kong / Yandex API Gateway", "Аутентификация, rate limiting, маршрутизация, аудит")
+  Container(catalogUI, "Каталог данных", "DataHub", "Поиск датасетов, lineage, бизнес-глоссарий")
+}
+
+System_Boundary(domains, "Домены (Data Mesh)") {
+  Container(clinicDomain, "Домен «Клиники»", "Сервис + Iceberg-таблицы", "Операционные данные клиник. Медкарты изолированы")
+  Container(fintechDomain, "Домен «Финтех»", "Сервис + Iceberg-таблицы", "Транзакции, счета, кредиты, финансовая отчётность")
+  Container(aiDomain, "Домен «ИИ-сервисы»", "Сервис + Iceberg-таблицы", "Метрики ML-моделей, агрегаты диагностик")
+  Container(hrDomain, "Домен «Персонал»", "Сервис + Iceberg-таблицы", "Штатное расписание, квалификации, нагрузка")
+  Container(hqDomain, "Домен «Головной офис»", "Сервис + Iceberg-таблицы", "Консолидированные KPI, стратегические дашборды")
+}
+
+System_Boundary(lakehouse, "Data Lakehouse") {
+  Container(s3Storage, "S3-совместимое хранилище", "Yandex Object Storage / MinIO", "Bronze / Silver / Gold зоны, Parquet-файлы")
+  Container(icebergCatalog, "Каталог Iceberg", "Nessie", "Метаданные таблиц, версионирование, ветвление")
+  Container(sqlEngine, "SQL-движок", "Dremio", "Федеративные запросы, row-level security, кэширование")
+}
+
+System_Boundary(integration, "Интеграционный слой") {
+  Container(kafka, "Шина событий", "Apache Kafka", "События доменов, event streaming")
+  Container(cdc, "CDC-сервис", "Debezium", "Репликация изменений из операционных БД")
+  Container(orchestrator, "Оркестратор пайплайнов", "Apache Airflow", "Расписание загрузок и трансформаций")
+}
+
+System_Ext(mis, "МИС", "Электронные медкарты (изолированно)")
+System_Ext(fintechServices, "Финтех-сервисы", "Golang / Java")
+System_Ext(aiServices, "ИИ-сервисы", "Python")
+System_Ext(hrSystem, "HR-система", "Внутренняя система")
+System_Ext(externalPartners, "Внешние партнёры", "Фарма, электроника")
+
+Rel(businessUser, webUI, "Работает через", "HTTPS")
+Rel(admin, apiGateway, "Управляет", "HTTPS")
+
+Rel(webUI, apiGateway, "Запросы", "HTTPS/JSON")
+Rel(apiGateway, catalogUI, "Поиск данных", "HTTPS")
+Rel(apiGateway, sqlEngine, "SQL-запросы", "JDBC/Arrow")
+
+Rel(sqlEngine, icebergCatalog, "Читает метаданные", "REST")
+Rel(sqlEngine, s3Storage, "Читает данные", "S3 API")
+Rel(clinicDomain, icebergCatalog, "Публикует таблицы", "REST")
+Rel(fintechDomain, icebergCatalog, "Публикует таблицы", "REST")
+Rel(aiDomain, icebergCatalog, "Публикует таблицы", "REST")
+Rel(hrDomain, icebergCatalog, "Публикует таблицы", "REST")
+Rel(hqDomain, icebergCatalog, "Публикует таблицы", "REST")
+
+Rel(clinicDomain, kafka, "События", "Kafka protocol")
+Rel(fintechDomain, kafka, "События", "Kafka protocol")
+Rel(aiDomain, kafka, "События", "Kafka protocol")
+Rel(hrDomain, kafka, "События", "Kafka protocol")
+
+Rel(cdc, kafka, "Поток изменений", "Kafka protocol")
+Rel(kafka, orchestrator, "Триггеры", "Kafka protocol")
+Rel(orchestrator, sqlEngine, "Запускает загрузки", "REST")
+
+Rel(mis, cdc, "Изменения (CDC)", "JDBC")
+Rel(fintechServices, cdc, "Изменения (CDC)", "JDBC")
+Rel(aiServices, kafka, "События", "Kafka protocol")
+Rel(hrSystem, cdc, "Изменения (CDC)", "JDBC")
+Rel(externalPartners, kafka, "События/файлы", "API/Kafka")
+
+Rel(clinicDomain, mis, "Читает операционные данные (без медкарт в витрину)", "API")
+Rel(fintechDomain, fintechServices, "Интеграция", "API")
+Rel(aiDomain, aiServices, "Интеграция", "API")
+Rel(hrDomain, hrSystem, "Интеграция", "API")
+
+@enduml
