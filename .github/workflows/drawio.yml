@@ -1,0 +1,63 @@
+name: Draw.io Diagrams
+
+on:
+  push:
+    branches:
+      - main
+      - future
+    paths:
+      - 'Task1/diagrams/**.drawio'
+      - 'Task2/diagrams/**.drawio'
+  pull_request:
+    branches:
+      - main
+      - future
+    paths:
+      - 'Task1/diagrams/**.drawio'
+      - 'Task2/diagrams/**.drawio'
+
+jobs:
+  export-drawio:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Export Task1 drawio
+        uses: rlespinasse/drawio-export-action@v2
+        with:
+          path: Task1/diagrams
+          format: png
+          output: ""
+          action-mode: all
+        continue-on-error: true
+
+      - name: Export Task2 drawio
+        uses: rlespinasse/drawio-export-action@v2
+        with:
+          path: Task2/diagrams
+          format: png
+          output: ""
+          action-mode: all
+        continue-on-error: true
+
+      - name: Commit generated diagrams
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add Task1/diagrams/*.png 2>/dev/null || true
+          git add Task2/diagrams/*.png 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update drawio diagrams [skip ci]"
+            git push origin HEAD
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
