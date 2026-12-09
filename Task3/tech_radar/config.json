@@ -1,0 +1,124 @@
+{
+  "basePath": "/",
+  "baseUrl": "",
+  "editUrl": "",
+  "logoFile": "logo.svg",
+  "jsFile": "",
+  "toggles": {
+    "showChart": true,
+    "showTagFilter": true,
+    "showQuadrantList": true,
+    "showEmptyRings": false
+  },
+  "sections": ["radar", "tags", "list"],
+  "colors": {
+    "foreground": "#fcf2e6",
+    "background": "#1e293b",
+    "highlight": "#38bdf8",
+    "content": "#fff",
+    "text": "#575757",
+    "link": "#0ea5e9",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "tag": "rgba(255, 255, 255, 0.1)"
+  },
+  "quadrants": [
+    {
+      "id": "infrastructure",
+      "title": "Инфраструктура",
+      "description": "Облака, хранилища, IaC, безопасность",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "data",
+      "title": "Данные",
+      "description": "Lakehouse, каталоги, SQL-движки",
+      "color": "#10b981"
+    },
+    {
+      "id": "integration",
+      "title": "Интеграция",
+      "description": "Шины событий, CDC, оркестрация",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "methods",
+      "title": "Методы и инструменты",
+      "description": "Data Mesh, IaC, BI, безопасность",
+      "color": "#8b5cf6"
+    }
+  ],
+  "rings": [
+    {
+      "id": "adopt",
+      "title": "Внедряем",
+      "description": "",
+      "color": "#10b981",
+      "radius": 0.5,
+      "strokeWidth": 5
+    },
+    {
+      "id": "trial",
+      "title": "Пробуем",
+      "description": "",
+      "color": "#3b82f6",
+      "radius": 0.69,
+      "strokeWidth": 3
+    },
+    {
+      "id": "assess",
+      "title": "Оцениваем",
+      "description": "",
+      "color": "#f59e0b",
+      "radius": 0.85,
+      "strokeWidth": 2
+    },
+    {
+      "id": "hold",
+      "title": "Выводим",
+      "description": "",
+      "color": "#ef4444",
+      "radius": 1,
+      "strokeWidth": 0.75
+    }
+  ],
+  "flags": {
+    "new": {
+      "color": "#f1235a",
+      "title": "Новое",
+      "titleShort": "N",
+      "description": "Новое в этой версии"
+    },
+    "changed": {
+      "color": "#40a7d1",
+      "title": "Изменено",
+      "titleShort": "C",
+      "description": "Недавно менялось"
+    },
+    "default": {
+      "description": "Нет изменений"
+    }
+  },
+  "chart": {
+    "size": 800,
+    "blipSize": 12
+  },
+  "social": [
+  ],
+  "imprint": "",
+  "labels": {
+    "title": "Технический радар «Будущее 2.0»",
+    "imprint": "",
+    "quadrant": "Технические области",
+    "quadrantOverview": "Подробнее",
+    "zoomIn": "Приблизить",
+    "filterByTag": "Отфильтровать по тегу",
+    "footer": "Технический радар в рамках кейса «Будущее 2.0»",
+    "notUpdated": "Давно не менялось",
+    "notFound": "404",
+    "pageAbout": "Как пользоваться",
+    "pageOverview": "Обзор технологий",
+    "pageSearch": "Поиск",
+    "searchPlaceholder": "Что ищете?",
+    "metaDescription": ""
+  }
+}
