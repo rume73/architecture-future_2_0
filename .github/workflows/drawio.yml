@@ -29,15 +29,6 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: Export Task1 drawio
-        uses: rlespinasse/drawio-export-action@v2
-        with:
-          path: Task1/diagrams
-          format: png
-          output: ""
-          action-mode: all
-        continue-on-error: true
-
       - name: Export Task2 drawio
         uses: rlespinasse/drawio-export-action@v2
         with:
@@ -45,6 +36,7 @@ jobs:
           format: png
           output: ""
           action-mode: all
+          remove-page-suffix: true
         continue-on-error: true
 
       - name: Commit generated diagrams
