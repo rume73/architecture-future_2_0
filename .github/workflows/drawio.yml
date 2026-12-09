@@ -8,6 +8,7 @@ on:
     paths:
       - 'Task2/diagrams/**.drawio'
       - 'Task3/diagrams/**.drawio'
+      - 'Task4/diagrams/**.drawio'
   pull_request:
     branches:
       - main
@@ -15,6 +16,7 @@ on:
     paths:
       - 'Task2/diagrams/**.drawio'
       - 'Task3/diagrams/**.drawio'
+      - 'Task4/diagrams/**.drawio'
 
 jobs:
   export-drawio:
@@ -49,12 +51,23 @@ jobs:
           remove-page-suffix: true
         continue-on-error: true
 
+      - name: Export Task4 drawio
+        uses: rlespinasse/drawio-export-action@v2
+        with:
+          path: Task4/diagrams
+          format: png
+          output: ""
+          action-mode: all
+          remove-page-suffix: true
+        continue-on-error: true
+
       - name: Commit generated diagrams
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add Task2/diagrams/*.png 2>/dev/null || true
           git add Task3/diagrams/*.png 2>/dev/null || true
+          git add Task4/diagrams/*.png 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else

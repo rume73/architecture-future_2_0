@@ -1,0 +1,66 @@
+<mxfile host="drawio-plugin" modified="2026-12-09T16:02:53.691Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" version="22.1.22" etag="AsP-yZwx1I9KB8EMpcNb" type="embed">
+  <diagram id="b6VwEsktXGjmPlYhmKI8" name="Page-1">
+    <mxGraphModel dx="1016" dy="517" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Сервисный аккаунт&lt;br&gt;(IAM)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Зона 1 (Вне Terraform)" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="90" width="470" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="SSH-ключ&lt;br&gt;(локально)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="5">
+          <mxGeometry x="175" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="2" value="Yandex Cloud&lt;br&gt;Аккаунт / Каталог" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="5">
+          <mxGeometry x="20" y="30" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Зона 2 Terraform" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="470" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="6" source="11" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Terraform Provider&lt;br&gt;(yandex cloud/yandex)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="6">
+          <mxGeometry x="162.5" y="40" width="145" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="VPC Network: future2-network" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="6">
+          <mxGeometry x="10" y="150" width="450" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Subnet: future2-subnet (10.10.0.0/2 ru-central1-a)" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="12">
+          <mxGeometry x="10" y="30" width="430" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="14" source="15" target="16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Compute-Disk&lt;br&gt;future-boot-disk&lt;br&gt;10GB, network-ssd&lt;br&gt;Ubuntu 22.04 LTS" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="14">
+          <mxGeometry x="30" y="45" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="14" source="16" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Compute Instance (VM)&lt;br&gt;future2-vm&lt;br&gt;2 vCPU, 2 GB RAM&lt;br&gt;standart -v3" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="14">
+          <mxGeometry x="270" y="40" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="NAT (Публичный IP)&lt;br&gt;nat = true" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="14">
+          <mxGeometry x="270" y="150" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.173;entryY=0.003;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="2" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="177" />
+              <mxPoint x="171" y="177" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.809;entryY=-0.001;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
