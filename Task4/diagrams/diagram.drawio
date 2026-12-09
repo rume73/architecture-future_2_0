@@ -1,4 +1,4 @@
-<mxfile host="drawio-plugin" modified="2026-12-09T16:08:52.376Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" version="22.1.22" etag="FwByeZjED_YNhrRhDr5c" type="embed">
+<mxfile host="drawio-plugin" modified="2026-12-09T16:20:30.536Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" version="22.1.22" etag="HpVWs4oBI7CbmRQM5PdS" type="embed">
   <diagram id="b6VwEsktXGjmPlYhmKI8" name="Page-1">
     <mxGraphModel dx="1016" dy="438" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -54,7 +54,7 @@
           <mxGeometry x="270" y="40" width="120" height="80" as="geometry" />
         </mxCell>
         <mxCell id="17" value="NAT (Публичный IP)&lt;br&gt;nat = true" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="14">
-          <mxGeometry x="270" y="150" width="120" height="50" as="geometry" />
+          <mxGeometry x="270" y="160" width="120" height="50" as="geometry" />
         </mxCell>
         <mxCell id="7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.173;entryY=0.003;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="2" target="6">
           <mxGeometry relative="1" as="geometry">
