@@ -73,7 +73,7 @@ jobs:
           else
             git commit -m "chore: update drawio diagrams [skip ci]"
             git pull --rebase origin future
-            git push origin HEAD
+            git push origin HEAD --force
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
